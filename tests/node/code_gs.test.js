@@ -92,10 +92,10 @@ function makePiece(host, pieceType, payload, extra = {}) {
   };
 }
 
-test('setupProduction is idempotent, creates 12 tabs, puts MASTER_PROMPT first, protects & hides column 6', () => {
+test('setupProduction is idempotent, creates 14 tabs (12 core + 2 collab), puts MASTER_PROMPT first, protects & hides column 6', () => {
   const { env, promptVer, tokens } = setupHub();
   assert.match(promptVer, /^[0-9a-f]{12}$/);
-  assert.equal(env.spreadsheet.getSheets().length, 12);
+  assert.equal(env.spreadsheet.getSheets().length, 14);
   const mp = env.spreadsheet.getSheetByName('MASTER_PROMPT');
   assert.equal(mp.getIndex(), 1);
   assert.ok(mp.getProtections(env.sandbox.SpreadsheetApp.ProtectionType.SHEET).length >= 1);
